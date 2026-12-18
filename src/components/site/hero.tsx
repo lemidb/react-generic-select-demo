@@ -31,7 +31,12 @@ export function Hero() {
       className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:py-24"
     >
       <div className="min-w-0">
-        <VersionLink />
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <VersionLink />
+          <span className="text-muted-foreground text-sm">
+            renderOption and multi-select type inference arrive in 0.3.0
+          </span>
+        </div>
         <h1 className="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
           The select that knows your types
         </h1>

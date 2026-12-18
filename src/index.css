@@ -1,8 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Tailwind v4 skips node_modules, so register the package's classes. */
-@source "../node_modules/react-generic-select/dist";
+/* Register the package's classes. While 0.3.0 is bundled locally, that copy is
+   scanned with the rest of src. After switching to npm, use:
+   @source "../node_modules/react-generic-select/dist"; */
 
 @custom-variant dark (&:is(.dark *));
 
