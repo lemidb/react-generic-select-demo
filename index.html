@@ -4,7 +4,34 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>react-generic-select-demo</title>
+    <title>react-generic-select: type-safe selects for shadcn/ui</title>
+    <meta
+      name="description"
+      content="Generic, type-safe single and multi-select components for React, built on your shadcn/ui components. Pagination, server search and custom rows included."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="react-generic-select" />
+    <meta
+      property="og:description"
+      content="Type-safe single and multi-select components for shadcn/ui, with pagination, server search and custom rows."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Set the theme before first paint. Keep in sync with theme-provider.tsx.
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("vite-ui-theme");
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        document.documentElement.classList.add(theme);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

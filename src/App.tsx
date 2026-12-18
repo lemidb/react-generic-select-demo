@@ -1,15 +1,23 @@
-import { ModeToggle } from "./components/mode-toggle";
-import ReactGenericDemo from "./components/react-generic-demo";
+import { Features } from "@/components/site/features"
+import { Footer } from "@/components/site/footer"
+import { Header } from "@/components/site/header"
+import { Hero } from "@/components/site/hero"
+import { Playground } from "@/components/site/playground"
+import { QuickStart } from "@/components/site/quick-start"
 
 function App() {
   return (
-    <div>
-      <div className="flex flex-row justify-end px-5 py-2 mx-auto max-w-3xl border-b-2 ">
-        <ModeToggle />
-      </div>
-      <ReactGenericDemo />
-    </div>
-  );
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <Features />
+        <Playground />
+        <QuickStart />
+      </main>
+      <Footer />
+    </>
+  )
 }
 
-export default App;
+export default App

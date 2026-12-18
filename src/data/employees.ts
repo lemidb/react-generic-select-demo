@@ -1,160 +1,114 @@
+import { createRandom } from "./random"
+
 export type Employee = {
   id: string
   name: string
-  department: string
+  email: string
   title: string
+  department: string
+  location: string
+  status: "active" | "away" | "offline"
+  yearsAtCompany: number
+  team: { id: string; name: string }
 }
 
-// Start with 25 employees. You can manually extend this array to 100+ entries.
-export const employees: Employee[] = [
-  {
-    id: "emp-001",
-    name: "John Smith",
-    department: "Engineering",
-    title: "Senior Software Engineer",
-  },
-  {
-    id: "emp-002",
-    name: "Emily Johnson",
-    department: "Product",
-    title: "Product Manager",
-  },
-  {
-    id: "emp-003",
-    name: "Michael Brown",
-    department: "DevOps",
-    title: "DevOps Engineer",
-  },
-  {
-    id: "emp-004",
-    name: "Sarah Davis",
-    department: "QA",
-    title: "QA Engineer",
-  },
-  {
-    id: "emp-005",
-    name: "David Wilson",
-    department: "Engineering",
-    title: "Frontend Developer",
-  },
-  {
-    id: "emp-006",
-    name: "Jennifer Miller",
-    department: "Design",
-    title: "UI/UX Designer",
-  },
-  {
-    id: "emp-007",
-    name: "Robert Taylor",
-    department: "Engineering",
-    title: "Backend Developer",
-  },
-  {
-    id: "emp-008",
-    name: "Jessica Anderson",
-    department: "Marketing",
-    title: "Marketing Manager",
-  },
-  {
-    id: "emp-009",
-    name: "William Thomas",
-    department: "Engineering",
-    title: "Full Stack Developer",
-  },
-  {
-    id: "emp-010",
-    name: "Amanda Martinez",
-    department: "HR",
-    title: "HR Manager",
-  },
-  {
-    id: "emp-011",
-    name: "Christopher Garcia",
-    department: "Engineering",
-    title: "Mobile Developer",
-  },
-  {
-    id: "emp-012",
-    name: "Elizabeth Rodriguez",
-    department: "Finance",
-    title: "Financial Analyst",
-  },
-  {
-    id: "emp-013",
-    name: "Daniel Lewis",
-    department: "DevOps",
-    title: "Site Reliability Engineer",
-  },
-  {
-    id: "emp-014",
-    name: "Megan Walker",
-    department: "Product",
-    title: "Product Designer",
-  },
-  {
-    id: "emp-015",
-    name: "James Hall",
-    department: "Engineering",
-    title: "Tech Lead",
-  },
-  {
-    id: "emp-016",
-    name: "Ashley Allen",
-    department: "QA",
-    title: "Senior QA Engineer",
-  },
-  {
-    id: "emp-017",
-    name: "Matthew Young",
-    department: "Engineering",
-    title: "Data Engineer",
-  },
-  {
-    id: "emp-018",
-    name: "Olivia King",
-    department: "Sales",
-    title: "Sales Manager",
-  },
-  {
-    id: "emp-019",
-    name: "Joshua Wright",
-    department: "Engineering",
-    title: "Cloud Architect",
-  },
-  {
-    id: "emp-020",
-    name: "Sophia Scott",
-    department: "Engineering",
-    title: "Machine Learning Engineer",
-  },
-  {
-    id: "emp-021",
-    name: "Andrew Green",
-    department: "Operations",
-    title: "Operations Manager",
-  },
-  {
-    id: "emp-022",
-    name: "Isabella Adams",
-    department: "Engineering",
-    title: "DevOps Specialist",
-  },
-  {
-    id: "emp-023",
-    name: "Ryan Nelson",
-    department: "Support",
-    title: "Technical Support Lead",
-  },
-  {
-    id: "emp-024",
-    name: "Grace Baker",
-    department: "Engineering",
-    title: "Software Engineer",
-  },
-  {
-    id: "emp-025",
-    name: "Kevin Carter",
-    department: "Engineering",
-    title: "Security Engineer",
-  },
+const TOTAL = 2000
+
+const seeds: [name: string, department: string, title: string][] = [
+  ["John Smith", "Engineering", "Senior Software Engineer"],
+  ["Emily Johnson", "Product", "Product Manager"],
+  ["Michael Brown", "DevOps", "DevOps Engineer"],
+  ["Sarah Davis", "QA", "QA Engineer"],
+  ["David Wilson", "Engineering", "Frontend Developer"],
+  ["Jennifer Miller", "Design", "UI/UX Designer"],
+  ["Robert Taylor", "Engineering", "Backend Developer"],
+  ["Jessica Anderson", "Marketing", "Marketing Manager"],
+  ["William Thomas", "Engineering", "Full Stack Developer"],
+  ["Amanda Martinez", "HR", "HR Manager"],
+  ["Christopher Garcia", "Engineering", "Mobile Developer"],
+  ["Elizabeth Rodriguez", "Finance", "Financial Analyst"],
+  ["Daniel Lewis", "DevOps", "Site Reliability Engineer"],
+  ["Megan Walker", "Product", "Product Designer"],
+  ["James Hall", "Engineering", "Tech Lead"],
+  ["Ashley Allen", "QA", "Senior QA Engineer"],
+  ["Matthew Young", "Engineering", "Data Engineer"],
+  ["Olivia King", "Sales", "Sales Manager"],
+  ["Joshua Wright", "Engineering", "Cloud Architect"],
+  ["Sophia Scott", "Engineering", "Machine Learning Engineer"],
+  ["Andrew Green", "Operations", "Operations Manager"],
+  ["Isabella Adams", "Engineering", "DevOps Specialist"],
+  ["Ryan Nelson", "Support", "Technical Support Lead"],
+  ["Grace Baker", "Engineering", "Software Engineer"],
+  ["Kevin Carter", "Engineering", "Security Engineer"],
 ]
+
+const firstNames = [
+  "Abebe", "Aisha", "Amara", "Anika", "Arjun", "Astrid", "Ben", "Bianca",
+  "Carlos", "Chen", "Chloe", "Daniela", "Dawit", "Diego", "Elena", "Elias",
+  "Fatima", "Felix", "Freya", "Gabriel", "Hana", "Hassan", "Hiroshi", "Ines",
+  "Ivan", "Jamal", "Jana", "Kai", "Kofi", "Lars", "Leila", "Liya", "Lucia",
+  "Marco", "Maya", "Mei", "Nadia", "Noah", "Omar", "Priya", "Rafael", "Rosa",
+  "Samuel", "Selam", "Sofia", "Tariq", "Tomas", "Yara", "Yuki", "Zoe",
+]
+
+const lastNames = [
+  "Abate", "Ahmed", "Almeida", "Andersen", "Bekele", "Bianchi", "Chowdhury",
+  "Costa", "Dubois", "Eriksen", "Fernandez", "Fischer", "Garcia", "Haddad",
+  "Hansen", "Ito", "Ivanova", "Jensen", "Kamau", "Kaya", "Kebede", "Khan",
+  "Kim", "Kowalski", "Larsen", "Lim", "Lopez", "Mbeki", "Mehta", "Meyer",
+  "Moreau", "Nakamura", "Nguyen", "Novak", "Okafor", "Osei", "Park", "Patel",
+  "Petrov", "Rahman", "Rossi", "Santos", "Schmidt", "Silva", "Singh",
+  "Tadesse", "Tanaka", "Torres", "Weber", "Zhang",
+]
+
+const titlesByDepartment: Record<string, string[]> = {
+  Engineering: ["Software Engineer", "Staff Engineer", "Frontend Developer", "Backend Developer"],
+  Product: ["Product Manager", "Product Analyst"],
+  Design: ["Product Designer", "UX Researcher"],
+  DevOps: ["Site Reliability Engineer", "DevOps Engineer"],
+  QA: ["QA Engineer", "Test Automation Engineer"],
+  Sales: ["Account Executive", "Sales Manager"],
+  Support: ["Support Engineer", "Customer Success Manager"],
+}
+
+const teamNames = ["Platform", "Growth", "Payments", "Mobile", "Insights", "Core"]
+const locations = ["Addis Ababa", "Berlin", "Lisbon", "Nairobi", "New York", "Remote", "Singapore", "Toronto"]
+const statuses: Employee["status"][] = ["active", "active", "active", "away", "offline"]
+
+function buildEmployees(): Employee[] {
+  const { pick, int } = createRandom(7)
+  const departments = Object.keys(titlesByDepartment)
+
+  const complete = (
+    index: number,
+    name: string,
+    department: string,
+    title: string
+  ): Employee => {
+    const team = int(0, teamNames.length - 1)
+    return {
+      id: `emp-${String(index + 1).padStart(4, "0")}`,
+      name,
+      email: `${name.toLowerCase().replace(/[^a-z]+/g, ".")}@example.com`,
+      title,
+      department,
+      location: pick(locations),
+      status: pick(statuses),
+      yearsAtCompany: int(0, 12),
+      team: { id: `team-${team + 1}`, name: teamNames[team] },
+    }
+  }
+
+  return Array.from({ length: TOTAL }, (_, index) => {
+    const seed = seeds[index]
+    if (seed) return complete(index, ...seed)
+
+    // Walks the 50 x 50 name grid so that no full name repeats.
+    const n = index - seeds.length
+    const name = `${firstNames[n % 50]} ${lastNames[(Math.floor(n / 50) + n * 7) % 50]}`
+    const department = pick(departments)
+    return complete(index, name, department, pick(titlesByDepartment[department]))
+  })
+}
+
+export const employees = buildEmployees()

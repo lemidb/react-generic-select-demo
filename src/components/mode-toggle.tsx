@@ -1,23 +1,20 @@
-import { MoonIcon, SunIcon } from "lucide-react";
+import { MoonIcon, SunIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button";
-
-import { useTheme } from "@/components/theme-provider";
+import { Button } from "@/components/ui/button"
+import { useTheme } from "@/hooks/use-theme"
 
 export function ModeToggle() {
-  const { theme, setTheme } = useTheme();
-  const toggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
-  };
+  const { resolvedTheme, setTheme } = useTheme()
+  const next = resolvedTheme === "dark" ? "light" : "dark"
+
   return (
     <Button
       variant="ghost"
-      className="group/toggle h-8 w-8 px-0"
-      onClick={toggleTheme}
+      size="icon"
+      onClick={() => setTheme(next)}
+      aria-label={`Switch to ${next} theme`}
     >
-      <SunIcon className="hidden [html.dark_&]:block" />
-      <MoonIcon className="hidden [html.light_&]:block" />
-      <span className="sr-only">Toggle theme</span>
+      {resolvedTheme === "dark" ? <SunIcon /> : <MoonIcon />}
     </Button>
-  );
+  )
 }
