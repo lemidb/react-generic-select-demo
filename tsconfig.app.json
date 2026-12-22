@@ -11,9 +11,7 @@
     /* Path aliases */
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"],
-      // Temporary: use the bundled 0.3.0 build until it is on npm. See src/vendor/react-generic-select/README.md
-      "react-generic-select": ["./src/vendor/react-generic-select/index.d.ts"]
+      "@/*": ["./src/*"]
     },
 
     /* Bundler mode */

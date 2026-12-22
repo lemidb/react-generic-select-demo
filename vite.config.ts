@@ -11,17 +11,8 @@ export default defineConfig({
     exclude: ["react-generic-select"],
   },
   resolve: {
-    alias: [
-      // Temporary: use the bundled 0.3.0 build until it is on npm.
-      // See src/vendor/react-generic-select/README.md
-      {
-        find: /^react-generic-select$/,
-        replacement: path.resolve(
-          __dirname,
-          "src/vendor/react-generic-select/index.mjs"
-        ),
-      },
-      { find: "@", replacement: path.resolve(__dirname, "src") },
-    ],
+    alias: {
+      "@": path.resolve(__dirname, "src"),
+    },
   },
 });

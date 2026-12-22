@@ -150,8 +150,7 @@ export function Playground() {
         <h2 className="text-3xl font-semibold tracking-tight">Try it</h2>
         <p className="text-muted-foreground mt-3">
           Six working examples against a simulated API. The Code view shows the
-          exact file that is running. They use version 0.3.0, which is not on
-          npm yet.
+          exact file that is running.
         </p>
 
         <Tabs.Root
